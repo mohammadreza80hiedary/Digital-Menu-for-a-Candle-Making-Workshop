@@ -1,14 +1,15 @@
 # Dependencies
-node_modules/
+/node_modules/
 
 # Build output
-dist/
-build/
-coverage/
+/dist/
+/build/
+/coverage/
 
-# Runtime persistent data (stored on Liara Disk in production)
-data/
-public/assets/aistudio/
+# Runtime persistent data (root-only so src/data/ is NEVER ignored by Git or Liara)
+/data/
+!/src/data/
+/public/assets/aistudio/
 
 # Environment files
 .env
