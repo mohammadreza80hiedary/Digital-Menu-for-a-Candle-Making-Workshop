@@ -1,58 +1,61 @@
-# بهار کندل (Bahār Candle)
+# Bahār Candle (بهار کندل)
 
-وب‌اپلیکیشن و منوی دیجیتال مدرن، سریع، امن و کاملاً فارسی (**راست‌به‌چپ / RTL**) با تم رنگی **سبز زیتونی** و نقوش اصیل ایرانی (**بته‌جقه و گره‌چینی**)، ساخته‌شده بر پایه داده‌ها و تصاویر واقعی وب‌سایت **[bahar-candle.ir](https://www.bahar-candle.ir)** و کاملاً آماده استقرار روی پلتفرم ابری **لیارا (Liara)**.
+A modern, fast, secure, and fully Persian (**RTL**) digital catalog and handcrafted candle storefront featuring an **Olive Green** palette and traditional Iranian **Boteh Jegheh & Girih** patterns, built for **[bahar-candle.ir](https://www.bahar-candle.ir)** and ready for deployment on **Liara**.
 
-## ویژگی‌های کلیدی
+## Key Features
 
-- **سرعت بارگذاری بالا بدون وابستگی به CDN بیرونی:**
-  - فونت‌های فارسی **Vazirmatn Variable** و **Amiri** به‌صورت کاملاً محلی در باندل پروژه قرار دارند (بدون هیچ درخواست خارجی به Google Fonts).
-  - آیکون اختصاصی سایت (`public/favicon.svg`) به‌صورت محلی سرو می‌شود و مسیر `/favicon.ico` نیز بدون خطای ۴۰۴ هدایت می‌گردد.
-  - جداسازی کد پنل مدیریت (`React.lazy`)، بارگذاری اولویت‌دار تصویر اصلی (LCP)، `lazy loading` برای تصاویر کارت‌ها و گالری، و مموایزکردن کامپوننت‌ها و ایندکس جستجوی فارسی.
-- **ثبت سفارش مستقیم از طریق ایتا (Eitaa):**
-  - شماره پیش‌فرض مقصد ایتا روی **`0916******26`** تنظیم شده و از بخش تنظیمات پنل مدیریت قابل ویرایش و ذخیره است.
-  - پس از کلیک روی «ثبت و ارسال سفارش در ایتا»، پیام‌رسان ایتا با متن آماده سفارش باز می‌شود، متن سفارش نیز جهت اطمینان کپی شده و سبد خرید به‌صورت خودکار خالی و بسته می‌شود. دکمه «کپی متن سفارش» صرفاً متن را کپی می‌کند و سبد خرید را پاک نمی‌کند.
-- **جداسازی کامل پنل مدیریت (مسیر اختصاصی `/admin` و `#/admin`):**
-  - هیچ دکمه یا لینک آشکاری برای ورود ادمین در هدر و فوتر منوی عمومی مشتری وجود ندارد.
-  - دسترسی به مدیریت فقط از طریق مسیر `/admin` یا `#/admin` انجام می‌شود و سرور Express مسیرهای SPA را بدون خطای ۴۰۴ روی لیارا پاسخ می‌دهد.
-- **معماری امن:**
-  - احراز هویت پنل مدیریت صرفاً در سمت سرور (`server.ts`) از طریق متغیر محیطی `ADMIN_PASSWORD` یا فرم راه‌اندازی رمز اولیه (`scrypt` + Salt) انجام می‌شود و توکن نشست (`HMAC-SHA256`) صرفاً در حافظه رم مرورگر نگهداری می‌گردد.
-  - تمام فیلدهای فرم سفارش، شماره ایتا، فرم‌های مدیریت، داده‌های بازیابی‌شده از `localStorage` و لینک‌های تصویر در سمت کلاینت و سرور (`src/utils/sanitize.ts`) پاک‌سازی و اعتبارسنجی می‌شوند.
+- **Fast Loading with Zero External Font/Favicon CDNs:**
+  - Self-hosted **Vazirmatn Variable** and **Amiri** Persian/Latin font subsets bundled directly via Vite (no Google Fonts requests).
+  - Local custom SVG favicon (`public/favicon.svg`) with automatic `/favicon.ico` handling.
+  - Code-split admin workspace (`React.lazy`), priority LCP hero image loading, lazy-loaded product/gallery thumbnails, memoized components, and normalized Persian/Arabic search indexing.
+- **Direct Order Submission via Eitaa:**
+  - Customers can customize color, scent, quantity, and gift notes, then send formatted orders directly via **Eitaa**.
+  - The destination Eitaa phone number is configurable directly from the Admin Panel (`0916******26` by default).
+  - Clicking **Send Order in Eitaa** opens Eitaa with the prepared order message, copies the summary to clipboard as a backup, and automatically clears and closes the cart. Clicking **Copy Order Text** copies only without modifying the cart.
+- **Dedicated Admin Panel (`/admin` and `#/admin`):**
+  - No public admin links or buttons appear in the customer storefront header or footer.
+  - Accessible exclusively via `/admin` (or `#/admin`), with SPA fallback routing configured in `server.ts` for zero 404 errors on Liara.
+  - Full inventory CRUD, inline price/availability updates, multi-angle image uploads, store settings, and JSON backup Export/Import.
+- **Security by Design:**
+  - No hardcoded passwords or secrets in client-side code. Admin authentication runs server-side (`server.ts`) using the `ADMIN_PASSWORD` environment variable or a one-time `scrypt`-hashed initial password setup flow.
+  - Signed `HMAC-SHA256` session tokens are kept strictly in browser memory (never persisted in `localStorage` or `sessionStorage`).
+  - Client- and server-side input sanitization and URL/phone validation (`src/utils/sanitize.ts`).
 
-## دسترسی به پنل مدیریت و تغییر شماره ایتا
+## Admin Panel Access
 
-- مسیر اصلی (روی لیارا و سرور Node): `https://your-domain.ir/admin`
-- مسیر جایگزین (سازگار با میزبانی استاتیک): `https://your-domain.ir/#/admin`
+- Primary route (Node / Liara): `https://your-domain.ir/admin`
+- Hash fallback route (static hosting): `https://your-domain.ir/#/admin`
 
-پس از ورود به پنل مدیریت، در تب **«تنظیمات و پشتیبان JSON»** می‌توانید فیلد **«شماره ایتا (مقصد ثبت سفارش مشتریان)»** را تغییر داده و ذخیره کنید تا کل سیستم ثبت سفارش بلافاصله از شماره جدید استفاده کند.
+After signing in, open the **Settings & JSON Backup** tab to update brand details or change the destination Eitaa phone number immediately.
 
-## استقرار روی لیارا (Liara Deployment)
+## Liara Deployment
 
-فایل `liara.json` برای پلتفرم **Node.js 22** همراه با دیسک پایدار (`data`) آماده شده است:
+`liara.json` is preconfigured for **Node.js 22** on port `3000` with a persistent disk:
 
-1. در پنل لیارا یک برنامه از نوع **Node** بسازید و یک دیسک به نام `studio-data` ایجاد کنید.
-2. در بخش **متغیرهای محیطی (Environment Variables)** لیارا مقادیر زیر را تنظیم کنید:
+1. Create a **Node** app on Liara and attach a persistent disk named `studio-data` mounted at `/data`.
+2. Add the following environment variables in the Liara dashboard:
    ```env
    ADMIN_PASSWORD=your-strong-secret-password
    DATA_DIR=/usr/src/app/data
    ```
-3. با CLI لیارا یا اتصال مستقیم به ریپازیتوری گیت‌هاب دیپلوی کنید:
+3. Deploy via GitHub integration or the Liara CLI:
    ```bash
    liara deploy
    ```
 
-## اجرای محلی پروژه
+## Local Development
 
 ```bash
-# نصب وابستگی‌ها
+# Install dependencies
 npm install
 
-# کپی فایل نمونه متغیرهای محیطی (اختیاری؛ در صورت خالی بودن، پنل ادمین فرم تنظیم رمز اولیه را نشان می‌دهد)
+# Optional: copy example env file (if unset, /admin shows first-run password setup)
 cp .env.example .env
 
-# اجرای سرور توسعه (Express + Vite روی پورت 3000)
+# Run dev server (Express + Vite on port 3000)
 npm run dev
 
-# ساخت نسخه نهایی و اجرای سرور پروداکشن
+# Build and start production server
 npm run build
 npm start
 ```
