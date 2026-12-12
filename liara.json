@@ -1,0 +1,14 @@
+{
+  "platform": "node",
+  "app": "bahar-candle",
+  "port": 3000,
+  "node": {
+    "version": "22"
+  },
+  "disks": [
+    {
+      "name": "studio-data",
+      "mountTo": "data"
+    }
+  ]
+}

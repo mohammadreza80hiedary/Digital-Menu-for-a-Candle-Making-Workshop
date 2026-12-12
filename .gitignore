@@ -1,8 +1,30 @@
+# Dependencies
 node_modules/
-build/
+
+# Build output
 dist/
+build/
 coverage/
-.DS_Store
-*.log
-.env*
+
+# Runtime persistent data (stored on Liara Disk in production)
+data/
+public/assets/aistudio/
+
+# Environment files
+.env
+.env.*
 !.env.example
+
+# Logs & caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.vite/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

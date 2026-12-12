@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "شمع دیجیتال عمه — Bahar Candle Studio",
+  "description": "منوی دیجیتال و فروشگاه آنلاین شمع‌های دست‌ساز «شمع دیجیتال عمه» (Bahar Candle Studio) همراه با شخصی‌سازی رایحه و رنگ، سبد سفارش واتساپ و پنل ادمین کامل.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
